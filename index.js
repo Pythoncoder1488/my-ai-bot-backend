@@ -30,9 +30,9 @@ app.post('/ask', async (req, res) => {
         });
         res.json({ answer: aiRes.data.choices[0].message.content });
     } catch (error) {
-        res.json({ answer: "Ой, что-то пошло не так, но я всё равно тебя люблю! 😿" });
-    }
-});
+    console.error("REAL ERROR:", error.response ? error.response.data : error.message);
+    res.json({ answer: "ОШИБКА: " + (error.response ? JSON.stringify(error.response.data) : error.message) });
+}
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Бот готов на порту ${PORT}`));
