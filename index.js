@@ -7,7 +7,7 @@ app.use(cors());
 app.use(express.json());
 
 // ВСТАВЬ СЮДА СВОЙ КЛЮЧ ОТ GROQ (как его получить — в Шаге 2)
-const GROQ_KEY = 'gsk_ТВОЙ_КЛЮЧ_СЮДА';
+const GROQ_KEY = '';
 
 app.post('/ask', async (req, res) => {
     const userMessage = req.body.message;
