@@ -19,7 +19,7 @@ app.post('/ask', async (req, res) => {
     try {
         const aiRes = await axios.post('https://api.zveno.ai/v1/chat/completions', {
             // Бесплатная модель ZvenoAI
-            model: "inclusionai/ling-3.2-flash:free", 
+            model: "baidu/ernie-5.5-flash-preview:free", 
             messages: [
                 { 
                     role: "system", 
