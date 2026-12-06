@@ -1,4 +1,5 @@
 // VERSION 2 - ZVENO
+// VERSION 2 - ZVENO
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
@@ -45,14 +46,15 @@ app.post('/ask', async (req, res) => {
         
         res.json({ answer: aiRes.data.choices[0].message.content });
     } catch (error) {
-    // Выводим ошибку в консоль Railway
-    console.error("=== REAL ERROR ===");
-    console.error(error.response ? error.response.data : error.message);
-    console.error("===================");
-    
-    // И отправляем на сайт
-    res.json({ answer: "ОШИБКА: " + (error.response ? JSON.stringify(error.response.data) : error.message) });
-}
+        // Выводим ошибку в консоль Railway
+        console.error("=== REAL ERROR ===");
+        console.error(error.response ? error.response.data : error.message);
+        console.error("===================");
+        
+        // И отправляем на сайт
+        res.json({ answer: "ОШИБКА: " + (error.response ? JSON.stringify(error.response.data) : error.message) });
+    }
+}); // <--- ВОТ ЭТА СКОБКА БЫЛА ПОТЕРЯНА! ОНА ЗАКРЫВАЕТ app.post
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
