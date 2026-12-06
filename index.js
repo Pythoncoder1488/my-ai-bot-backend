@@ -44,10 +44,14 @@ app.post('/ask', async (req, res) => {
         
         res.json({ answer: aiRes.data.choices[0].message.content });
     } catch (error) {
-        console.error("REAL ERROR:", error.response ? error.response.data : error.message);
-        res.json({ answer: "ОШИБКА: " + (error.response ? JSON.stringify(error.response.data) : error.message) });
-    }
-});
+    // Выводим ошибку в консоль Railway
+    console.error("=== REAL ERROR ===");
+    console.error(error.response ? error.response.data : error.message);
+    console.error("===================");
+    
+    // И отправляем на сайт
+    res.json({ answer: "ОШИБКА: " + (error.response ? JSON.stringify(error.response.data) : error.message) });
+}
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
