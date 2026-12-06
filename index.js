@@ -25,7 +25,7 @@ app.post('/ask', async (req, res) => {
 
     try {
         const aiRes = await axios.post('https://api.zveno.ai/v1/chat/completions', {
-            model: "inclusionai/ling-3.2-flash:free", 
+            model: "nvidia/nemotron-3-ultra-550b-a55b:free", 
             messages: [
                 { role: "system", content: "Ты добрый помощник." },
                 { role: "user", content: userMessage }
