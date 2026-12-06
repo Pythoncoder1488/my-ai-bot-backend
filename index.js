@@ -27,7 +27,7 @@ app.post('/ask', async (req, res) => {
     try {
         const aiRes = await axios.post('https://api.zveno.ai/v1/chat/completions', {
             // Бесплатная модель ZvenoAI
-            model: "nvidia/nemotron-4-340b-instruct:free", 
+            model: "inclusionai/ling-3.2-flash:free", 
             messages: [
                 { 
                     role: "system", 
